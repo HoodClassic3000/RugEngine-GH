@@ -1,0 +1,104 @@
+name: Bug report
+description: Something in Rug Engine is broken or behaving wrong
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not paste your session token, your Rugplay password, or a remote host link anywhere in this form.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What went wrong, and what you expected instead.
+      placeholder: I clicked X and Y happened, but I expected Z.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the Market page
+        2. Sort by Age
+        3. ...
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Rug Engine version
+      description: Shown in the bottom right of the status bar.
+      placeholder: "2.0.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows (installer)
+        - Windows (MSI)
+        - Linux (deb)
+        - Linux (AppImage)
+        - Linux (AUR / Arch)
+        - Phone via remote host
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: OS version
+      description: For Linux, your distribution and desktop, plus X11 or Wayland if you know it.
+      placeholder: "Windows 11 24H2, or Arch + KDE on Wayland"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where in the app
+      options:
+        - Trading or coin pages
+        - Portfolio
+        - Market
+        - Modules (LuaU)
+        - Modules (blueprint editor)
+        - Module panels
+        - Arcade
+        - Hopium
+        - Remote host / mobile
+        - Themes or appearance
+        - Alerts
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: module
+    attributes:
+      label: Module involved
+      description: If a module was running, paste the relevant part of its log or source. Remove anything private first.
+      render: lua
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or anything else
+      description: Screenshots help a lot. Check them for your balances and username before uploading if you would rather not share those.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I am on the latest release
+          required: true
+        - label: This issue contains no session token, password, or remote host link
+          required: true

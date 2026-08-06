@@ -1,0 +1,1436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rug Engine module docs</title>
+<meta name="description" content="The rug API reference and module guides for Rug Engine, a desktop client for Rugplay.">
+<link rel="icon" href="logo.svg">
+<style>
+@font-face {
+  font-family: "W95FA";
+  src: url("w95fa.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --chrome: #c0c0c0;
+  --surface: #ffffff;
+  --text: #0a0a0a;
+  --muted: #3f3f3f;
+  --nav: #000080;
+  --link: #000080;
+  --shadow-out: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff,
+    inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  --shadow-in: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a,
+    inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+  margin: 0;
+  padding: 6px;
+  background: #008080;
+  font-family: "W95FA", "Pixelated MS Sans Serif", Tahoma, "Liberation Sans", Arial, sans-serif;
+  font-size: 0.875rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+.window {
+  width: 100%;
+  min-height: calc(100vh - 12px);
+  display: flex;
+  flex-direction: column;
+  background: var(--chrome);
+  box-shadow: var(--shadow-out);
+  padding: 3px;
+}
+.title-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 4px;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #fff;
+  font-weight: bold;
+}
+.title-bar img { width: 18px; height: 18px; }
+.title-bar .spacer { margin-left: auto; }
+.title-bar .btn {
+  width: 18px; height: 16px;
+  background: var(--chrome);
+  box-shadow: var(--shadow-out);
+  font-size: 10px; line-height: 14px; text-align: center; color: #000;
+}
+.body {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+nav {
+  flex: 0 0 230px;
+  background: var(--surface);
+  box-shadow: var(--shadow-in);
+  padding: 8px 6px;
+  overflow-y: auto;
+}
+nav strong { display: block; margin: 10px 0 4px; font-size: 0.8125rem; }
+nav strong:first-of-type { margin-top: 0; }
+nav a {
+  display: block;
+  padding: 2px 6px;
+  color: var(--link);
+  text-decoration: none;
+  font-size: 0.8125rem;
+}
+nav a:hover { background: var(--nav); color: #fff; }
+main {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-in);
+  padding: 14px 22px;
+  overflow-y: auto;
+}
+.inner { max-width: 1500px; }
+h1 { font-size: 1.5rem; margin: 0 0 4px; }
+h2 {
+  font-size: 1.125rem;
+  margin: 26px 0 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #808080;
+}
+section:first-of-type h2 { margin-top: 4px; }
+p { margin: 6px 0; max-width: 105ch; }
+ul { margin: 6px 0; padding-left: 22px; max-width: 105ch; }
+li { margin: 2px 0; }
+.lede { color: var(--muted); }
+.blurb { color: var(--muted); font-style: italic; }
+pre {
+  background: #f5f5f5;
+  box-shadow: var(--shadow-in);
+  padding: 8px 10px;
+  overflow-x: auto;
+  margin: 8px 0;
+  max-width: 105ch;
+}
+code { font-family: "Consolas", "Courier New", monospace; font-size: 0.8125rem; }
+.fn { margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px dotted #c0c0c0; }
+.fn:last-child { border-bottom: none; }
+.sig { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.sig code {
+  background: #efefef;
+  padding: 2px 6px;
+  box-shadow: var(--shadow-in);
+  font-weight: bold;
+}
+.badge {
+  font-size: 0.6875rem;
+  padding: 1px 6px;
+  background: var(--chrome);
+  box-shadow: var(--shadow-out);
+}
+.badge.money { background: #ffd0d0; }
+.k { color: #0000c0; font-weight: bold; }
+.s { color: #a31515; }
+.c { color: #008000; }
+.r { color: #7a3b9a; font-weight: bold; }
+.n { color: #b06000; }
+.topbar { display: flex; gap: 6px; flex-wrap: wrap; padding: 4px 3px 0; }
+.topbar a {
+  padding: 3px 10px;
+  background: var(--chrome);
+  box-shadow: var(--shadow-out);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.8125rem;
+}
+.topbar a:active { box-shadow: var(--shadow-in); }
+.status {
+  margin: 3px;
+  padding: 3px 6px;
+  box-shadow: var(--shadow-in);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+#search {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 3px 4px;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  border: none;
+  box-shadow: var(--shadow-in);
+}
+@media (max-width: 800px) {
+  .body { flex-direction: column; }
+  .window { min-height: 0; }
+  nav, main { overflow: visible; flex: 0 0 auto; }
+}
+</style>
+</head>
+<body>
+<div class="window">
+  <div class="title-bar">
+    <img src="logo.svg" alt="">
+    <span>Rug Engine module documentation</span>
+    <span class="spacer"></span>
+    <span class="btn">_</span><span class="btn">□</span><span class="btn">×</span>
+  </div>
+  <div class="topbar">
+    <a href="https://github.com/HoodClassic3000/RugEngine-GH">Repo</a>
+    <a href="https://github.com/HoodClassic3000/RugEngine-GH/releases/latest">Download</a>
+    <a href="https://github.com/HoodClassic3000/RugEngine-GH/issues">Issues</a>
+    <a href="https://rugplay.com">Rugplay</a>
+  </div>
+  <div class="body">
+    <nav>
+      <input id="search" type="search" placeholder="filter..." autocomplete="off">
+      <strong>Guides</strong>
+      <a href="#start">Getting started</a><a href="#language">The language (Luau)</a><a href="#runmodes">Run modes</a><a href="#events">Events and timers</a><a href="#settings">Settings</a><a href="#permissions">Permissions</a><a href="#dryrun">Dry run</a><a href="#state">Saved state</a><a href="#ui">Custom panels</a><a href="#blueprints">Building with blueprints</a><a href="#architecture">How the engine works</a><a href="#limits">Limits and performance</a><a href="#safety">Module safety and reliability</a>
+      <strong>The rug API</strong>
+      <a href="#meta">Logging and identity</a><a href="#format">Formatting, math, and time</a><a href="#market">Market</a><a href="#coin">Coin</a><a href="#portfolio">Portfolio</a><a href="#trade">Trading</a><a href="#wallet">Wallet</a><a href="#social">Social</a><a href="#create">Create, rewards, prestige, achievements</a><a href="#hopium">Hopium</a><a href="#arcade">Arcade</a><a href="#state">Saved state</a><a href="#settings">Settings</a><a href="#ui">Custom panels</a><a href="#events">Events</a><a href="#timers">Timers</a><a href="#blueprints">Blueprint blocks</a>
+    </nav>
+    <main>
+      <div class="inner">
+      <h1>Module documentation</h1>
+      <p class="lede">Everything a Rug Engine module can do. Modules run on Luau in a sandbox and reach the world through one global table called <code>rug</code>.</p>
+      <section id="start">
+<h2>Getting started</h2>
+<p>A module is a small script, written in Luau (a dialect of Lua), that the app runs for you. It gets one global table called rug, and that table is the whole world it can touch. There is no io, no os, no require, no file access, and no internet beyond the rug calls. Your Rugplay login is never exposed to the script.</p>
+<p>A module has a run mode. Manual runs once when you press Run. Interval runs every few seconds. Continuous stays alive and reacts to live events. Pick the one that fits what you are building.</p>
+<p>Every script can read the market and your portfolio. Anything that spends or sends money has to be granted a permission first, and while dry run is on those calls only log what they would have done instead of really doing it.</p>
+<pre><code><span class="r">rug</span>.log(<span class="s">"hello from my module"</span>)
+<span class="r">rug</span>.log(<span class="s">"cash on hand:"</span>, <span class="r">rug</span>.fmt.money(<span class="r">rug</span>.portfolio.cash()))</code></pre>
+</section>
+<section id="language">
+<h2>The language (Luau)</h2>
+<p>Modules run on Luau, a fast, sandboxed dialect of Lua. Almost everything you know from Lua works exactly the same: variables, functions, tables, if and for and while, the string and table and math libraries, pcall, ipairs, and so on. If you have written Lua before, you already know how to write a module here.</p>
+<p>Luau adds a few nice things you are free to use. continue skips to the next loop pass. Compound assignment works, so you can write count += 1 instead of count = count + 1. And you can add optional type hints like local n: number = 0 if you like them. They are ignored at run time, so they never change what the module does.</p>
+<p>A few pieces of newer mainline Lua are not in Luau, so avoid them: there is no // floor division (write math.floor(a / b)), no bitwise operators (&amp; | ~ &lt;&lt; &gt;&gt;), no goto, and no string.pack or math.maxinteger. If you paste in older code that uses one of those, the module shows a clear error when you save or test it, so nothing ever breaks silently.</p>
+<p>One small thing to know: numbers are all decimals under the hood, so a whole number like 5 prints as "5", never "5.0". Your existing modules keep working, and the rug API in the rest of these docs is exactly the same.</p>
+<pre><code><span class="k">for</span> _, c <span class="k">in</span> ipairs(<span class="r">rug</span>.market.list(<span class="n">10</span>)) <span class="k">do</span>
+  <span class="k">if</span> c.liquidity &lt; <span class="n">100</span> <span class="k">then</span> <span class="k">continue</span> <span class="k">end</span>
+  <span class="r">rug</span>.log(c.symbol, <span class="r">rug</span>.fmt.money(c.price))
+<span class="k">end</span></code></pre>
+</section>
+<section id="runmodes">
+<h2>Run modes</h2>
+<p>Manual: the script runs top to bottom once when you hit Run. Good for one-off tools and scans.</p>
+<p>Interval: the script runs top to bottom on a timer (you set the seconds). Good for simple repeated checks.</p>
+<p>Continuous: the script runs its top level once to register handlers and timers, then stays alive. This is the mode for anything that reacts to events (rug.on.*) or schedules work (rug.every / rug.after). It keeps running in the background, even while you are idle, until you turn it off.</p>
+<pre><code><span class="r">rug</span>.on.newCoin(<span class="k">function</span>(c)
+  <span class="r">rug</span>.log(<span class="s">"a continuous module saw a new coin:"</span>, c.symbol)
+<span class="k">end</span>)</code></pre>
+</section>
+<section id="events">
+<h2>Events and timers</h2>
+<p>In a continuous module you register handlers at the top level and the app calls them when things happen. rug.on.newCoin fires when a coin is created, rug.on.trade on live trades, rug.on.notification when Rugplay notifies you, and so on. Each handler gets a table describing what happened.</p>
+<p>Keep handlers quick. If a handler blocks for a long time the module can fall behind and miss events (it will log a warning if that happens). For anything time based, do not sleep inside a handler. Instead use rug.every(seconds, fn) or rug.after(seconds, fn), or queue work and act on it from a timer. rug.on.tick fires about every four seconds if you want a steady heartbeat.</p>
+<pre><code><span class="r">rug</span>.on.trade({ minValue = <span class="n">5000</span> }, <span class="k">function</span>(t)
+  <span class="r">rug</span>.log(<span class="s">"whale bought"</span>, t.coinSymbol)
+<span class="k">end</span>)
+
+<span class="r">rug</span>.every(<span class="n">60</span>, <span class="k">function</span>()
+  <span class="r">rug</span>.log(<span class="s">"still watching the feed"</span>)
+<span class="k">end</span>)</code></pre>
+</section>
+<section id="settings">
+<h2>Settings</h2>
+<p>Settings let the user change how a module behaves without touching the code. Call rug.settings.define at the top with the fields you want, and they show up as a form on the module's page. Read them at runtime with rug.settings.get(key).</p>
+<p>This is how the sniper exposes things like spend range and blacklisted creators. Define once, read often.</p>
+<pre><code><span class="r">rug</span>.settings.define({
+  { key = <span class="s">"spend"</span>, label = <span class="s">"Spend ($)"</span>, type = <span class="s">"number"</span>, default = <span class="n">5</span> },
+})
+
+<span class="k">local</span> spend = <span class="r">rug</span>.settings.get(<span class="s">"spend"</span>)</code></pre>
+</section>
+<section id="permissions">
+<h2>Permissions</h2>
+<p>Reading data is always allowed. Anything that moves money or acts on your behalf needs a permission you grant on the module's page: trade (buy and sell), transfer (send cash or coins), create (make coins), gamble (arcade), hopium (prediction bets), social (post comments, block users), and prestige (sell everything to level up).</p>
+<p>Declare what your module wants with rug.permissions("trade", "social") so the page can show the user exactly what to allow. If a call needs a permission that was not granted, it fails with a clear message.</p>
+<pre><code><span class="r">rug</span>.permissions(<span class="s">"trade"</span>, <span class="s">"social"</span>)
+
+<span class="r">rug</span>.trade.buy(<span class="s">"ELON"</span>, <span class="n">5</span>)
+<span class="r">rug</span>.comments.post(<span class="s">"ELON"</span>, <span class="s">"in"</span>)</code></pre>
+</section>
+<section id="dryrun">
+<h2>Dry run</h2>
+<p>Every module has a dry run switch. While it is on, calls that would spend or send money do not really happen. They log what they would have done so you can watch the logic play out safely. Test run always stays in dry run.</p>
+<p>Turn dry run off only when you have watched it behave and you are ready for it to use real funds.</p>
+<pre><code><span class="k">if</span> <span class="r">rug</span>.me.dryRun <span class="k">then</span>
+  <span class="r">rug</span>.log(<span class="s">"dry run is on, this buy is only pretend"</span>)
+<span class="k">end</span>
+
+<span class="r">rug</span>.trade.buy(<span class="s">"ELON"</span>, <span class="n">5</span>)</code></pre>
+</section>
+<section id="state">
+<h2>Saved state</h2>
+<p>rug.state is a small key to value store that belongs to your module and survives restarts. Use it to remember things between runs: coins you have already seen, a daily spend total, a cooldown timestamp. Values are stored as text. Read with rug.state.get, write with rug.state.set, remove with rug.state.delete. To keep the database healthy, a module can hold up to 512 keys and each value can be up to 64 KiB. Setting past those limits raises an error, so store summaries rather than dumping everything.</p>
+<pre><code><span class="k">local</span> seen = <span class="r">rug</span>.state.get(<span class="s">"seen"</span>) <span class="k">or</span> <span class="s">""</span>
+<span class="k">if</span> <span class="k">not</span> seen:find(<span class="s">"ELON,"</span>, <span class="n">1</span>, <span class="k">true</span>) <span class="k">then</span>
+  <span class="r">rug</span>.state.set(<span class="s">"seen"</span>, seen .. <span class="s">"ELON,"</span>)
+  <span class="r">rug</span>.log(<span class="s">"first time seeing ELON"</span>)
+<span class="k">end</span></code></pre>
+</section>
+<section id="ui">
+<h2>Custom panels</h2>
+<p>A module can show its own data with rug.ui. Declare a panel at the top with rug.ui.panel, then fill it at runtime with rug.ui.append (for a table), rug.ui.set (for stats or text), or rug.ui.clear. Panels show up under the Modules dropdown in the top nav. The sniper uses one to show its recent snipes.</p>
+<p>Panels can also take input: give a panel inputs (text, number, boolean, or choice fields) and their values arrive with every button press in rug.on.panelAction as a.values. An input with setting = "someKey" binds the field to that module setting, so editing it on the panel updates the running module immediately. Use rug.ui.update to change a panel's structure while running, and width = "half", order, or section to arrange panels.</p>
+<pre><code><span class="r">rug</span>.ui.panel({ key = <span class="s">"snipes"</span>, title = <span class="s">"Recent snipes"</span>, type = <span class="s">"table"</span>,
+  columns = {{ key = <span class="s">"symbol"</span>, label = <span class="s">"Coin"</span> }} })
+
+<span class="r">rug</span>.ui.append(<span class="s">"snipes"</span>, { symbol = <span class="s">"ELON"</span> })</code></pre>
+</section>
+<section id="blueprints">
+<h2>Building with blueprints</h2>
+<p>A blueprint is a module you build by wiring blocks instead of writing Lua. It compiles to the same Lua and runs on the same engine, so it gets the same dry run, settings, permissions, and event system. A Lua module is edited as Lua and a blueprint as a blueprint, never mixed.</p>
+<p>## Run modes Picked on the module's page.</p>
+<ul><li>Continuous reacts to triggers and stays alive.</li><li>Period runs on a timer but only inside a window. Its opening block is Active between, where from and to take a daily time (09:00, and it handles overnight) or a date or date-time.</li><li>One time runs once when you press Run. Its opening block is When Run is pressed.</li></ul>
+<p>## The seven kinds of block</p>
+<ul><li>Trigger: decides when things run (a new coin, a trade, a price move, a timer, the daily reward, and so on).</li><li>Branch: the conditional. Wire a yes/no condition into it; the green True port runs when it holds, the red False port when it does not. You build the condition out of compare blocks (Less than, Greater than, Equals) fed by values, optionally combined with And/Or/Not. The True and False blocks act on the coin in scope, so they often need nothing wired.</li><li>Loop: runs the blocks under it once per item, either each of your holdings or each coin from a market list.</li><li>Guard: runs the blocks under it only within a limit. Not too often holds a cooldown (overall or per coin); At most N times caps how many times they run (ever or per day). These are the safety rails that stop a bot acting on the same thing over and over.</li><li>Math, logic and values: numbers (add, multiply, percent of, round, random), comparisons (less than, equals, and so on, which give a yes/no), and a Coin value getter that reads one field off a coin. No order wires, only value ports, so you wire them through to build a value or a condition.</li><li>Action: does something. Buy, sell, send, comment, log, notify, wait, remember a value, and more.</li><li>Setting: adds a field to the module's page so the user can tune a value without touching the blueprint.</li></ul>
+<p>## The coin in scope The coin in scope is the heart of it. Under a trigger it is the coin from the event; inside a loop it is the current item. Actions that take a coin default to the coin in scope, or you can pin a specific one.</p>
+<p>Log, notify, and comment messages are built from parts: hit + text to type a piece, or + value to add a wire-in dot you drag a coin, number, or value onto. Inside a text part the tokens {coin}, {price}, {value}, {amount}, {trader}, {side}, {change}, {marketCap}, {volume}, and {liquidity} still fill in from the coin in scope. Money tokens come out formatted ($1.50K, $0.0000237), percents as +1.23%.</p>
+<p>Every live buy, sell, and transfer carries a locked 7-second cooldown from the one before it. It is enforced in the engine, so even raw Lua cannot send orders faster than that. It only ever waits when your own pacing is under 7 seconds, so it is a floor against API abuse, not an extra delay on top of a Wait you already added.</p>
+<p>## Wiring values between blocks Blocks that produce values (a trigger, a loop, Find a user, Get coin info) list their outputs at the bottom under a small "gives" label, each a colored chip with a connector dot on the right edge: coin is teal, user is purple, a number is orange, a time is amber, a list is green, text is blue. Numbers, times, and plain text mix freely; a coin, user, or yes/no only fits its own kind, and if you try to wire the wrong one in the editor tells you why.</p>
+<ul><li>Drag an output chip onto a dot of the same color on another block's left edge. A colored line links them and the field reads "from &lt;block&gt;" with no dropdowns.</li><li>Colors only match like to like, so it is hard to wire the wrong thing.</li><li>A coin field left blank uses the coin in scope, or you can type a symbol.</li><li>Keep the producer under the same trigger or loop as the block that uses it, so the value is in scope.</li></ul>
+<p>## The In scope panel Pinned to the top left of the canvas, it lists what the selected block can read: every variable wired down from the triggers and loops above it, with its color and source, plus the tokens you can drop into log and notify text. Click any block to update it.</p>
+<p>## Three kinds of memory (and when to use each) These look similar but do different jobs. Picking the right one avoids surprises.</p>
+<ul><li>Set a variable / Use a variable: the blueprint's own scratch number. Lives for one run and is forgotten on restart. Use it for a counter or running total inside a single pass, like adding up spend as you loop.</li><li>Remember a value / Recall a value: saved to disk, so it survives restarts. Use it for anything that must outlast a run: a peak price per coin, the last coin you acted on, a daily count that should not reset when the app closes. Build the key from parts (text plus a wired coin) to keep one slot per coin.</li><li>User setting: a knob the user sets on the module page. The blueprint only reads it (drag the setting's value output into an input). Use it for anything you want tunable without editing blocks, like a sell threshold.</li><li>Rule of thumb: counting within one run, use a variable. Must survive a restart, use Remember. The user should control it, use a setting.</li></ul>
+<p>## Checking and editing The panel under the canvas lists problems and heads-ups: a trigger with no action, an empty coin field, a value bound to a setting that does not exist, a row out of scope. Fix the errors before you turn dry run off.</p>
+<ul><li>Right click the canvas to search for and drop in any block at that spot.</li><li>Toolbar: add a note, tidy the layout, undo, redo, and zoom.</li><li>Ctrl+C / Ctrl+V copy and paste a block, Ctrl+D duplicates.</li><li>The minimap in the corner jumps you around a big graph. Notes are sticky labels you can drag and resize.</li></ul>
+<pre><code>The Dust Cleaner, drawn out. Run order flows left to right along the tops; values wire <span class="k">in</span> from the sides.
+
+ORDER (the white path):
+  [On a timer <span class="n">60</span>s] <span class="c">--&gt; [For each holding] --&gt; [Branch]</span>
+                                                |<span class="c">-- True  --&gt; [Log] --&gt; [Sell all] --&gt; [Wait 7s]</span>
+                                                '<span class="c">-- False --&gt; (nothing)</span>
+
+VALUES (the colored wires):
+  For each holding . coin  <span class="c">--&gt;  Coin value (liquid)  --.</span>
+                                                        '<span class="c">--&gt;  a |</span>
+  User setting <span class="s">"threshold"</span>  <span class="c">-----------------------------&gt;  b |  Less than (a &lt; b)  --&gt; Branch condition</span>
+  For each holding . coin  <span class="c">----------------------------------------------------------&gt; Sell all . coin</span>
+  For each holding . coin <span class="k">and</span> . $ value  <span class="c">---------------------------------------------&gt; Log message parts</span>
+
+So: every minute, <span class="k">for</span> each coin you hold, read its liquid value, <span class="k">and</span> <span class="k">if</span> it is under the user's threshold, log it <span class="k">and</span> sell it, pausing <span class="n">7</span>s between sells.</code></pre>
+</section>
+<section id="architecture">
+<h2>How the engine works</h2>
+<p>A short tour of what happens under the hood when your module runs. You do not need any of this to build modules, but it explains why things behave the way they do.</p>
+<p>## The sandbox Your script gets one global table, rug, and that is the entire world it can touch. There is no io, no os, no require, no file access, and no way onto the internet except the rug calls. Your Rugplay login is held by the app and never handed to the script. On top of that the engine caps how much memory a module can use and stops any script that runs too long in one go, so a runaway loop cannot freeze the app. Anything that spends or sends money is checked against the permissions you granted and against dry run before it does anything real.</p>
+<p>## How a module is run The engine builds your module once and keeps it warm, rather than rebuilding it every time. A continuous module is built once, registers its handlers and timers, then stays alive and reacts. An interval module is built once too, then on each tick it re-runs your script from a clean slate (so leftover values do not pile up between ticks) while your saved rug.state carries over. A manual module is built, run once, and torn down. Keeping the module warm is what makes interval and continuous modules fast and steady.</p>
+<p>## The live event feed There is one live feed of market activity (new coins, trades, price moves, transfers, comments, your fills, the daily reward). Every continuous module subscribes to it, and the app fans each event out to all of them. If one of your handlers takes too long, that module can fall behind and miss a few events, and it will log a warning when that happens. This is why the docs push you to keep handlers quick and use timers for slow work.</p>
+<p>## How orders are paced Every live buy, sell, and transfer from every module funnels through a single queue with a minimum gap between calls, so no number of modules can hammer the Rugplay API at once. On top of that each module keeps a locked 7-second floor between its own orders. The floor only ever waits when your own pacing is faster than 7 seconds, so it is a guard against abuse, not an extra delay on top of a Wait you already added.</p>
+<p>## The lifecycle Editing a running module's settings does not restart it. The new values are handed to the live module on the fly, so queued waits, timers, and in-memory values all survive. Changing the actual blocks or code, or toggling enabled, dry run, or permissions, does restart it, because those change what the module is or is allowed to do. When a module stops, the engine lets it finish the action it is in the middle of, then shuts it down cleanly, so a restart never leaves an old copy and a new copy both trading. And if a module errors over and over with no success in between, the engine stops it for you and logs why, so a broken script cannot spin or spam forever. Turn it back on once you have fixed it.</p>
+<p>## Where your data lives Saved state from rug.state lives in the app's local database and belongs to that one module. Settings live on the module's page. Both survive restarts and app updates. Nothing about your modules or your account leaves your machine except the Rugplay calls the modules make.</p>
+<pre><code><span class="r">rug</span>.on.trade({ minValue = <span class="n">5000</span> }, <span class="k">function</span>(t)
+  <span class="r">rug</span>.log(<span class="s">"the feed delivered a whale trade:"</span>, t.coinSymbol)
+<span class="k">end</span>)
+
+<span class="r">rug</span>.every(<span class="n">60</span>, <span class="k">function</span>()
+  <span class="r">rug</span>.log(<span class="s">"still warm, still watching"</span>)
+<span class="k">end</span>)</code></pre>
+</section>
+<section id="limits">
+<h2>Limits and performance</h2>
+<p>The engine runs with a set of fixed limits, and the app has a Performance page you can tune to your own machine.</p>
+<p>## Fixed engine limits These are the same for everyone, on purpose: a module that works on one machine works the same on every machine. You cannot change them, but it helps to know them.</p>
+<ul><li>Each module gets up to 64 MiB of memory and is stopped if a single step runs longer than 15 seconds.</li><li>Every live buy, sell, and transfer keeps a locked 7-second floor.</li><li>Network requests time out after 30 seconds.</li><li>rug.state holds up to 512 keys, 64 KiB per value.</li><li>The app keeps the newest 300 log lines and 2000 runs per module.</li><li>A module that errors 20 times in a row with no success is stopped for you.</li></ul>
+<p>## Performance settings (Settings page) These only change your machine, never how a module behaves. Pick a Low, Medium, or Max preset, or set each one:</p>
+<ul><li>Max running modules, and how many holdings scans run at once.</li><li>How often the app polls the live feed and the market.</li><li>How many rows big tables draw, and whether animations are on.</li><li>On Linux, GPU compositing is off by default for stability; a toggle can turn it on if your drivers handle it well.</li></ul>
+<p>Low is good for an old laptop; Max is for a fast desktop. The defaults match Medium.</p>
+<pre><code><span class="k">local</span> n = tonumber(<span class="r">rug</span>.state.get(<span class="s">"count"</span>)) <span class="k">or</span> <span class="n">0</span>
+<span class="r">rug</span>.state.set(<span class="s">"count"</span>, tostring(n + <span class="n">1</span>))
+<span class="r">rug</span>.log(<span class="s">"run number"</span>, n + <span class="n">1</span>)</code></pre>
+</section>
+<section id="safety">
+<h2>Module safety and reliability</h2>
+<p>A module trades with real money, so the engine holds the safety rails itself instead of trusting each script to behave. Knowing what they do helps you read your logs and build modules that stay out of trouble.</p>
+<p>## Practice and Live Every module has one Practice/Live switch on its page, and that is the only thing that decides whether it trades for real. In Practice the buy, sell, and transfer calls only log what they would have done. In the script this reads as rug.me.dryRun, so you can branch on it. Do not build your own second practice toggle in settings: it splits the control and gets confusing. Start in Practice, watch the logs, then flip to Live.</p>
+<p>## The 7-second floor and the burst brake Every live buy, sell, and transfer keeps a locked 7-second gap, enforced in the host so no script can skip it. On top of that, if more than a handful of live actions ever try to land inside one 20-second window (for example if something releases a backed-up queue at once), the engine trips a burst brake: it stops the module and logs the reason rather than letting it dump a pile of trades. A multi-chunk sell of a large position is paced by the same gap, so big exits take a little while on purpose.</p>
+<p>## The handler watchdog Each event or timer handler gets about 20 seconds of its own work before the engine stops it with "this handler ran too long". Time spent waiting on the network or on rug.sleep does not count against that budget, so a handler that legitimately waits on a slow request is fine; only real runaway work (an endless loop) gets cut. A single module step is also capped at 15 seconds and 64 MiB.</p>
+<p>## Sleep, wake, and stale work Timers use real wall-clock time, so when your PC sleeps overnight and wakes, anything that came due while it was asleep is due now. The engine spaces those out with the 7-second floor and the burst brake instead of firing them all at once, and a queued action a script considers too old can be skipped. If you schedule buys far in the future, expect them to run shortly after a long sleep, not never.</p>
+<p>## Permissions, quarantine, and the warnings tray A module only gets the abilities you grant it: trade, transfer, create, and so on. If an enabled module asks for a permission you have not granted, it does not quietly error in a loop. it does not start, and a warning appears in the tray at the bottom right telling you which permission to grant. Grant it and the module starts on its own. A module that errors 20 times in a row with no success is turned off (quarantined) and shows a warning too, so a broken module cannot run forever.</p>
+<p>## Social rate limits Comments and other social actions go through Rugplay's own server limits. Posting the same short comment on every buy, or many comments back to back, gets refused by the server with a rate-limit error. That is the server talking, not a bug in your module. Space comments out, vary the text, or post on only some buys. A failed comment is logged and ignored; it never blocks a trade.</p>
+<pre><code><span class="r">rug</span>.on.newCoin(<span class="k">function</span>(c)
+  <span class="k">if</span> <span class="r">rug</span>.me.dryRun <span class="k">then</span> <span class="r">rug</span>.log(<span class="s">"practice: would buy"</span>, c.symbol); <span class="k">return</span> <span class="k">end</span>
+  <span class="r">rug</span>.trade.buy(c.symbol, <span class="n">5</span>)        <span class="c">-- paced by the 7s floor for you</span>
+<span class="k">end</span>)</code></pre>
+</section>
+      <section id="meta">
+<h2>Logging and identity</h2>
+<p class="blurb">Write to the module's output and find out who you are.</p>
+<div class="fn">
+<div class="sig"><code>rug.log(...)</code></div>
+<p>Write a line to the module's output.</p>
+<pre><code><span class="r">rug</span>.log(<span class="s">"checking the market"</span>, <span class="r">rug</span>.fmt.money(<span class="r">rug</span>.portfolio.cash()))</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.warn(...)</code></div>
+<p>Write a line marked as a warning.</p>
+<pre><code><span class="r">rug</span>.warn(<span class="s">"price looks stale, skipping"</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.error(...)</code></div>
+<p>Write a line marked as an error.</p>
+<pre><code><span class="r">rug</span>.error(<span class="s">"could not reach the market"</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.notify(title, body?)</code></div>
+<p>Add a notice line to the output.</p>
+<pre><code><span class="r">rug</span>.notify(<span class="s">"Bought ELON"</span>, <span class="s">"spent $5"</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.me.username</code></div>
+<p>Your username.</p>
+<pre><code><span class="r">rug</span>.log(<span class="s">"running as"</span>, <span class="r">rug</span>.me.username)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.me.userId</code></div>
+<p>Your user id.</p>
+<pre><code><span class="r">rug</span>.state.set(<span class="s">"owner"</span>, <span class="r">rug</span>.me.userId)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.me.dryRun</code></div>
+<p>True while dry run is on.</p>
+<pre><code><span class="k">if</span> <span class="r">rug</span>.me.dryRun <span class="k">then</span> <span class="r">rug</span>.log(<span class="s">"just testing"</span>) <span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.me.profile()</code></div>
+<p>Your full profile from the server.</p>
+<pre><code><span class="k">local</span> me = <span class="r">rug</span>.me.profile()
+<span class="r">rug</span>.log(me.name, <span class="r">rug</span>.fmt.money(me.balance))</code></pre>
+</div>
+</section>
+<section id="format">
+<h2>Formatting, math, and time</h2>
+<p class="blurb">Helpers for money, the bonding curve, and timing.</p>
+<div class="fn">
+<div class="sig"><code>rug.fmt.money(n)</code></div>
+<p>Format a number as money, like "$1.2K".</p>
+<pre><code><span class="r">rug</span>.log(<span class="r">rug</span>.fmt.money(<span class="n">1234.5</span>))</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.fmt.compact(n)</code></div>
+<p>Format a number compactly without the dollar sign.</p>
+<pre><code><span class="r">rug</span>.log(<span class="r">rug</span>.fmt.compact(<span class="n">2500000</span>))</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.fmt.pct(n)</code></div>
+<p>Format a number as a signed percent, like "+4.20%".</p>
+<pre><code><span class="r">rug</span>.log(<span class="r">rug</span>.fmt.pct(<span class="n">4.2</span>))</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.amm.sellValue(coins, poolCoin, poolBase)</code></div>
+<p>What you would pocket for selling coins into a pool, after the 0.3% trading fee.</p>
+<pre><code><span class="k">local</span> c = <span class="r">rug</span>.coin.get(<span class="s">"ELON"</span>)
+<span class="k">local</span> out = <span class="r">rug</span>.amm.sellValue(<span class="n">1000</span>, c.poolCoin, c.poolBase)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.amm.sellGross(coins, poolCoin, poolBase)</code></div>
+<p>The raw pool output of a sell before the fee. Use for pool math; sellValue is what you keep.</p>
+<pre><code><span class="k">local</span> gross = <span class="r">rug</span>.amm.sellGross(<span class="n">1000</span>, c.poolCoin, c.poolBase)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.amm.buyCoins(usd, poolCoin, poolBase)</code></div>
+<p>Coins a dollar spend would buy, after the 0.3% fee is skimmed before the swap.</p>
+<pre><code><span class="k">local</span> coins = <span class="r">rug</span>.amm.buyCoins(<span class="n">100</span>, c.poolCoin, c.poolBase)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.amm.buyCost(coins, poolCoin, poolBase)</code></div>
+<p>The dollar spend needed to receive that many coins, fee included.</p>
+<pre><code><span class="k">local</span> usd = <span class="r">rug</span>.amm.buyCost(<span class="n">1</span>e6, c.poolCoin, c.poolBase)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.amm.coinsForCash(netUsd, poolCoin, poolBase)</code></div>
+<p>Coins to sell to pocket a target net amount, grossed up for the fee.</p>
+<pre><code><span class="k">local</span> q = <span class="r">rug</span>.amm.coinsForCash(<span class="n">250</span>, c.poolCoin, c.poolBase)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.amm.toPrice(target, poolCoin, poolBase)</code></div>
+<p>Reach a target price: returns { side = "buy", spend, fee, coins } above spot, { side = "sell", coins, gross, fee, net } below, { side = "none" } at spot. Fee aware both ways.</p>
+<pre><code><span class="k">local</span> plan = <span class="r">rug</span>.amm.toPrice(<span class="n">0.01</span>, c.poolCoin, c.poolBase)
+<span class="k">if</span> plan.side == <span class="s">"buy"</span> <span class="k">then</span> <span class="r">rug</span>.log(<span class="s">"costs"</span>, <span class="r">rug</span>.fmt.money(plan.spend)) <span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.amm.liquidity(price)</code></div>
+<p>The base liquidity implied by a price.</p>
+<pre><code><span class="k">local</span> base = <span class="r">rug</span>.amm.liquidity(<span class="n">0.5</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.amm.valueAtPrice(coins, price)</code></div>
+<p>What a holding is worth at a given price, after the 0.3% fee.</p>
+<pre><code><span class="k">local</span> worth = <span class="r">rug</span>.amm.valueAtPrice(<span class="n">1000</span>, <span class="n">0.5</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.fees.swap</code></div>
+<p>The trading fee rate (0.003 = 0.3%, both buys and sells). rug.fees.swapKeep is 1 minus that.</p>
+<pre><code><span class="k">local</span> fee = usd * <span class="r">rug</span>.fees.swap</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.fees.cashTransfer</code></div>
+<p>The cash transfer fee rate (0.01 = 1%). Coin transfers are free.</p>
+<pre><code><span class="k">local</span> received = usd * (<span class="n">1</span> - <span class="r">rug</span>.fees.cashTransfer)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.time.now()</code></div>
+<p>The current time in milliseconds.</p>
+<pre><code><span class="k">local</span> started = <span class="r">rug</span>.time.now()</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.time.age(isoString)</code></div>
+<p>Seconds since an ISO timestamp, handy with coin.createdAt.</p>
+<pre><code><span class="k">local</span> c = <span class="r">rug</span>.coin.get(<span class="s">"ELON"</span>)
+<span class="k">if</span> <span class="r">rug</span>.time.age(c.createdAt) &lt; <span class="n">60</span> <span class="k">then</span> <span class="r">rug</span>.log(<span class="s">"brand new"</span>) <span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.time.clock()</code></div>
+<p>Seconds into the local day (0 to 86399).</p>
+<pre><code><span class="k">if</span> <span class="r">rug</span>.time.clock() &gt; <span class="n">9</span> * <span class="n">3600</span> <span class="k">then</span> <span class="r">rug</span>.log(<span class="s">"after 9am"</span>) <span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.time.today()</code></div>
+<p>Today's local date as yyyy-mm-dd.</p>
+<pre><code><span class="r">rug</span>.log(<span class="s">"date"</span>, <span class="r">rug</span>.time.today())</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.time.inRange(from, to)</code></div>
+<p>True if now is inside a window. from/to can be a daily time (09:00, handles overnight) or a date / date-time.</p>
+<pre><code><span class="k">if</span> <span class="r">rug</span>.time.inRange(<span class="s">"09:00"</span>, <span class="s">"17:00"</span>) <span class="k">then</span> <span class="r">rug</span>.log(<span class="s">"trading hours"</span>) <span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.sleep(seconds)</code></div>
+<p>Pause the script. Flushes the output gathered so far first, so logs and trades show before the wait, which is handy for spacing out a loop. Interruptible by turning the module off. Prefer timers over sleeping inside event handlers.</p>
+<pre><code><span class="r">rug</span>.trade.sellAll(h.symbol)
+<span class="r">rug</span>.sleep(<span class="n">2</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.rand(min, max)</code></div>
+<p>A random number between min and max (or 0 and min if you pass one value). Already seeded, so it varies every run. Pair it with rug.sleep for a random cooldown.</p>
+<pre><code><span class="r">rug</span>.sleep(<span class="r">rug</span>.rand(<span class="n">10</span>, <span class="n">20</span>))</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.math.round(n, decimals?)</code></div>
+<p>Rounds to the given number of decimals (0 by default).</p>
+<pre><code><span class="r">rug</span>.math.round(<span class="n">1.2367</span>, <span class="n">2</span>) <span class="c">-- 1.24</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.math.clamp(n, lo, hi)</code></div>
+<p>Keeps a number inside a range.</p>
+<pre><code><span class="k">local</span> spend = <span class="r">rug</span>.math.clamp(bet, <span class="n">5</span>, <span class="n">100</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.math.pct(part, whole)</code></div>
+<p>What percent part is of whole (0 if whole is 0).</p>
+<pre><code><span class="r">rug</span>.math.pct(h.value, <span class="r">rug</span>.portfolio.value())</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.stop()</code></div>
+<p>Turn the module off from inside itself.</p>
+<pre><code><span class="r">rug</span>.stop()</code></pre>
+</div>
+</section>
+<section id="market">
+<h2>Market</h2>
+<p class="blurb">Scan and search the coin market.</p>
+<div class="fn">
+<div class="sig"><code>rug.market.list(limit?)</code></div>
+<p>The newest coins.</p>
+<pre><code><span class="k">for</span> _, c <span class="k">in</span> ipairs(<span class="r">rug</span>.market.list(<span class="n">10</span>)) <span class="k">do</span> <span class="r">rug</span>.log(c.symbol) <span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.market.new(limit?)</code></div>
+<p>The newest coins (same as list).</p>
+<pre><code><span class="k">local</span> fresh = <span class="r">rug</span>.market.new(<span class="n">5</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.market.top(limit?)</code></div>
+<p>Top coins by market cap.</p>
+<pre><code><span class="k">local</span> big = <span class="r">rug</span>.market.top(<span class="n">10</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.market.search(text, limit?)</code></div>
+<p>Search coins by name or symbol.</p>
+<pre><code><span class="k">local</span> hits = <span class="r">rug</span>.market.search(<span class="s">"elon"</span>, <span class="n">5</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.market.gainers(n?)</code></div>
+<p>Biggest 24h gainers.</p>
+<pre><code><span class="k">for</span> _, c <span class="k">in</span> ipairs(<span class="r">rug</span>.market.gainers(<span class="n">5</span>)) <span class="k">do</span> <span class="r">rug</span>.log(c.symbol, <span class="r">rug</span>.fmt.pct(c.change24h)) <span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.market.losers(n?)</code></div>
+<p>Biggest 24h losers.</p>
+<pre><code><span class="k">local</span> dumps = <span class="r">rug</span>.market.losers(<span class="n">5</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.market.movers(n?)</code></div>
+<p>Most active by volume.</p>
+<pre><code><span class="k">local</span> active = <span class="r">rug</span>.market.movers(<span class="n">10</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.market.query(filter)</code></div>
+<p>Filter the top of the market by minMarketCap, maxMarketCap, minVolume, minChange24h, maxChange24h, minPrice, maxPrice, search.</p>
+<pre><code><span class="k">local</span> cheap = <span class="r">rug</span>.market.query({ maxPrice = <span class="n">0.01</span>, minVolume = <span class="n">1000</span> })</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.market.recentTrades(limit?, minValue?)</code></div>
+<p>A one-shot look at the live trade feed.</p>
+<pre><code><span class="k">for</span> _, t <span class="k">in</span> ipairs(<span class="r">rug</span>.market.recentTrades(<span class="n">20</span>, <span class="n">500</span>)) <span class="k">do</span> <span class="r">rug</span>.log(t.coinSymbol, <span class="r">rug</span>.fmt.money(t.totalValue)) <span class="k">end</span></code></pre>
+</div>
+</section>
+<section id="coin">
+<h2>Coin</h2>
+<p class="blurb">Look up a single coin in detail.</p>
+<div class="fn">
+<div class="sig"><code>rug.coin.get(symbol)</code></div>
+<p>Full detail: price, marketCap, poolCoin, poolBase, liquidity, supply, createdAt, creatorId, creatorName, creatorUsername, creatorImage, tradingUnlocksAt, secondsUntilUnlock, locked, and more.</p>
+<pre><code><span class="k">local</span> c = <span class="r">rug</span>.coin.get(<span class="s">"ELON"</span>)
+<span class="r">rug</span>.log(c.symbol, <span class="r">rug</span>.fmt.money(c.price), <span class="s">"by"</span>, c.creatorName)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.coin.get(symbol).locked</code></div>
+<p>True while a brand new coin is still in its creation lock. secondsUntilUnlock counts down to when anyone can trade. Only the creator can buy or sell before then.</p>
+<pre><code><span class="k">local</span> c = <span class="r">rug</span>.coin.get(<span class="s">"ELON"</span>)
+<span class="k">if</span> c.locked <span class="k">then</span>
+  <span class="r">rug</span>.log(<span class="s">"locked for"</span>, c.secondsUntilUnlock, <span class="s">"more seconds"</span>)
+<span class="k">else</span>
+  <span class="r">rug</span>.trade.buy(<span class="s">"ELON"</span>, <span class="n">5</span>)
+<span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.coin.holders(symbol, limit?)</code></div>
+<p>Who holds the coin and how much.</p>
+<pre><code><span class="k">for</span> _, h <span class="k">in</span> ipairs(<span class="r">rug</span>.coin.holders(<span class="s">"ELON"</span>, <span class="n">5</span>)) <span class="k">do</span> <span class="r">rug</span>.log(h.username, <span class="r">rug</span>.fmt.pct(h.percentage)) <span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.coin.candles(symbol, timeframe?)</code></div>
+<p>Candlestick data for a timeframe.</p>
+<pre><code><span class="k">local</span> cs = <span class="r">rug</span>.coin.candles(<span class="s">"ELON"</span>, <span class="s">"1h"</span>)
+<span class="r">rug</span>.log(<span class="s">"candles:"</span>, #cs)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.coin.chart(symbol, { timeframe?, before? })</code></div>
+<p>Paged candles plus volume. before is a millisecond cutoff for older data.</p>
+<pre><code><span class="k">local</span> data = <span class="r">rug</span>.coin.chart(<span class="s">"ELON"</span>, { timeframe = <span class="s">"1m"</span> })</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.coin.comments(symbol)</code></div>
+<p>The coin's comments.</p>
+<pre><code><span class="k">for</span> _, c <span class="k">in</span> ipairs(<span class="r">rug</span>.coin.comments(<span class="s">"ELON"</span>)) <span class="k">do</span> <span class="r">rug</span>.log(c.content) <span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.coin.liquidity(symbol)</code></div>
+<p>The coin's base liquidity.</p>
+<pre><code><span class="r">rug</span>.log(<span class="s">"liquidity"</span>, <span class="r">rug</span>.fmt.money(<span class="r">rug</span>.coin.liquidity(<span class="s">"ELON"</span>)))</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.coin.exists(symbol)</code></div>
+<p>True if the coin exists.</p>
+<pre><code><span class="k">if</span> <span class="r">rug</span>.coin.exists(<span class="s">"ELON"</span>) <span class="k">then</span> <span class="r">rug</span>.log(<span class="s">"it is real"</span>) <span class="k">end</span></code></pre>
+</div>
+</section>
+<section id="portfolio">
+<h2>Portfolio</h2>
+<p class="blurb">Read your holdings and balance.</p>
+<div class="fn">
+<div class="sig"><code>rug.portfolio.holdings()</code></div>
+<p>All your coin positions.</p>
+<pre><code><span class="k">for</span> _, h <span class="k">in</span> ipairs(<span class="r">rug</span>.portfolio.holdings()) <span class="k">do</span> <span class="r">rug</span>.log(h.symbol, h.quantity) <span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.portfolio.cash()</code></div>
+<p>Your cash balance.</p>
+<pre><code><span class="r">rug</span>.log(<span class="s">"cash"</span>, <span class="r">rug</span>.fmt.money(<span class="r">rug</span>.portfolio.cash()))</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.portfolio.value()</code></div>
+<p>Your real liquid value if you sold out now, after the 0.3% trading fee.</p>
+<pre><code><span class="r">rug</span>.log(<span class="s">"liquid"</span>, <span class="r">rug</span>.fmt.money(<span class="r">rug</span>.portfolio.value()))</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.portfolio.summary()</code></div>
+<p>Server totals: cash, coinValue, total, holdings.</p>
+<pre><code><span class="k">local</span> s = <span class="r">rug</span>.portfolio.summary()
+<span class="r">rug</span>.log(<span class="r">rug</span>.fmt.money(s.total))</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.portfolio.coin(symbol)</code></div>
+<p>One position, or nil if you do not hold it.</p>
+<pre><code><span class="k">local</span> h = <span class="r">rug</span>.portfolio.coin(<span class="s">"ELON"</span>)
+<span class="k">if</span> h <span class="k">then</span> <span class="r">rug</span>.log(<span class="s">"you hold"</span>, h.quantity) <span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.portfolio.filter(fn)</code></div>
+<p>Holdings where fn(h) returns true.</p>
+<pre><code><span class="k">local</span> up = <span class="r">rug</span>.portfolio.filter(<span class="k">function</span>(h) <span class="k">return</span> h.change24h &gt; <span class="n">0</span> <span class="k">end</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.portfolio.where(opts)</code></div>
+<p>Holdings matching minLiquid, maxLiquid, minValue, maxValue, minChange24h.</p>
+<pre><code><span class="k">local</span> big = <span class="r">rug</span>.portfolio.where({ minValue = <span class="n">100</span> })</code></pre>
+</div>
+</section>
+<section id="trade">
+<h2>Trading</h2>
+<p class="blurb">Buy and sell. Needs the trade permission. Honors dry run.</p>
+<div class="fn">
+<div class="sig"><code>rug.trade.buy(symbol, usd)</code><span class="badge perm">needs trade</span><span class="badge money">real money</span></div>
+<p>Buy a dollar amount of a coin.</p>
+<pre><code><span class="r">rug</span>.trade.buy(<span class="s">"ELON"</span>, <span class="n">5</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.trade.buyCoins(symbol, coins)</code><span class="badge perm">needs trade</span><span class="badge money">real money</span></div>
+<p>Buy a specific number of coins.</p>
+<pre><code><span class="r">rug</span>.trade.buyCoins(<span class="s">"ELON"</span>, <span class="n">1000</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.trade.unthrottle(on?)</code><span class="badge perm">needs trade</span></div>
+<p>Turn this module's 7s trade gate and burst brake off so trades fire instantly (on defaults to true; pass false to restore). Only affects the module that calls it. The 600ms executor pacer still applies, and this raises the risk of a server-side rate limit on your account.</p>
+<pre><code><span class="r">rug</span>.trade.unthrottle()</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.trade.sell(symbol, coins, keep?)</code><span class="badge perm">needs trade</span><span class="badge money">real money</span></div>
+<p>Sell a number of coins. Optional keep ($) is a floor: it never sells the holding below that liquid value, and the floor wins over the coin count.</p>
+<pre><code><span class="r">rug</span>.trade.sell(<span class="s">"ELON"</span>, <span class="n">500</span>)
+<span class="r">rug</span>.trade.sell(<span class="s">"ELON"</span>, <span class="n">1</span>e9, <span class="n">2000</span>) <span class="c">-- dump but keep $2000</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.trade.sellPercent(symbol, pct, keep?)</code><span class="badge perm">needs trade</span><span class="badge money">real money</span></div>
+<p>Sell a percent of a holding, chunked. Optional keep ($) stops the sell at that liquid value.</p>
+<pre><code><span class="r">rug</span>.trade.sellPercent(<span class="s">"ELON"</span>, <span class="n">50</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.trade.sellAll(symbol, keep?)</code><span class="badge perm">needs trade</span><span class="badge money">real money</span></div>
+<p>Sell an entire holding, chunked. With keep ($) it sells the position down to that liquid value instead of fully.</p>
+<pre><code><span class="r">rug</span>.trade.sellAll(<span class="s">"ELON"</span>)
+<span class="r">rug</span>.trade.sellAll(<span class="s">"ELON"</span>, <span class="n">2000</span>) <span class="c">-- leave $2000</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.trade.sellWhere(fn, pct)</code><span class="badge perm">needs trade</span><span class="badge money">real money</span></div>
+<p>Sell pct of every holding where fn(h) is true.</p>
+<pre><code><span class="r">rug</span>.trade.sellWhere(<span class="k">function</span>(h) <span class="k">return</span> h.change24h &lt; -<span class="n">20</span> <span class="k">end</span>, <span class="n">100</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.trade.estimateBuy(symbol, usd)</code></div>
+<p>How many coins a buy would get you, without buying. Includes the 0.3% fee.</p>
+<pre><code><span class="k">local</span> coins = <span class="r">rug</span>.trade.estimateBuy(<span class="s">"ELON"</span>, <span class="n">5</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.trade.estimateSell(symbol, coins)</code></div>
+<p>How much a sell would pocket, without selling. Net of the 0.3% fee.</p>
+<pre><code><span class="k">local</span> usd = <span class="r">rug</span>.trade.estimateSell(<span class="s">"ELON"</span>, <span class="n">1000</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.trade.quoteBuy(symbol, usd)</code></div>
+<p>A full buy quote from the live pool: coins, spend, fee, intoPool, avgPrice, newPrice.</p>
+<pre><code><span class="k">local</span> q = <span class="r">rug</span>.trade.quoteBuy(<span class="s">"ELON"</span>, <span class="n">100</span>)
+<span class="r">rug</span>.log(<span class="s">"fee"</span>, <span class="r">rug</span>.fmt.money(q.fee), <span class="s">"new price"</span>, q.newPrice)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.trade.quoteSell(symbol, coins)</code></div>
+<p>A full sell quote: gross, fee, net, newPrice.</p>
+<pre><code><span class="k">local</span> q = <span class="r">rug</span>.trade.quoteSell(<span class="s">"ELON"</span>, <span class="n">1000</span>)
+<span class="r">rug</span>.log(<span class="s">"you get"</span>, <span class="r">rug</span>.fmt.money(q.net))</code></pre>
+</div>
+</section>
+<section id="wallet">
+<h2>Wallet</h2>
+<p class="blurb">Move cash and coins. Sends need the transfer permission. Honors dry run.</p>
+<div class="fn">
+<div class="sig"><code>rug.wallet.send(username, usd)</code><span class="badge perm">needs transfer</span><span class="badge money">real money</span></div>
+<p>Send cash to someone (minimum $10). A 1% fee is taken, so they receive 99% of what you send.</p>
+<pre><code><span class="r">rug</span>.wallet.send(<span class="s">"friend"</span>, <span class="n">25</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.wallet.sendCoin(username, symbol, coins)</code><span class="badge perm">needs transfer</span><span class="badge money">real money</span></div>
+<p>Send coins to someone. Coin transfers have no fee.</p>
+<pre><code><span class="r">rug</span>.wallet.sendCoin(<span class="s">"friend"</span>, <span class="s">"ELON"</span>, <span class="n">100</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.wallet.transactions(opts?)</code></div>
+<p>Your transaction history (limit, type).</p>
+<pre><code><span class="k">local</span> tx = <span class="r">rug</span>.wallet.transactions({ limit = <span class="n">20</span> })</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.wallet.received(limit?)</code></div>
+<p>Recent incoming transfers.</p>
+<pre><code><span class="k">for</span> _, t <span class="k">in</span> ipairs(<span class="r">rug</span>.wallet.received(<span class="n">10</span>)) <span class="k">do</span> <span class="r">rug</span>.log(<span class="r">rug</span>.fmt.money(t.amount)) <span class="k">end</span></code></pre>
+</div>
+</section>
+<section id="social">
+<h2>Social</h2>
+<p class="blurb">Comments, other users, and notifications. The actions need the social permission.</p>
+<div class="fn">
+<div class="sig"><code>rug.comments.post(symbol, text)</code><span class="badge perm">needs social</span></div>
+<p>Post a comment on a coin.</p>
+<pre><code><span class="r">rug</span>.comments.post(<span class="s">"ELON"</span>, <span class="s">"nice chart"</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.comments.like(symbol, id)</code><span class="badge perm">needs social</span></div>
+<p>Like a comment.</p>
+<pre><code><span class="r">rug</span>.comments.like(<span class="s">"ELON"</span>, id)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.comments.unlike(symbol, id)</code><span class="badge perm">needs social</span></div>
+<p>Remove your like.</p>
+<pre><code><span class="r">rug</span>.comments.unlike(<span class="s">"ELON"</span>, id)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.user.get(idOrName)</code></div>
+<p>Look up a user's profile.</p>
+<pre><code><span class="k">local</span> u = <span class="r">rug</span>.user.get(<span class="s">"someone"</span>)
+<span class="r">rug</span>.log(u.username)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.user.search(query, limit?)</code></div>
+<p>Search users by name. Best effort, returns matches or nil if the server has no search.</p>
+<pre><code><span class="k">local</span> hits = <span class="r">rug</span>.user.search(<span class="s">"whale"</span>, <span class="n">10</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.user.coins(idOrName)</code></div>
+<p>The coins a user has created.</p>
+<pre><code><span class="k">for</span> _, c <span class="k">in</span> ipairs(<span class="r">rug</span>.user.coins(<span class="s">"someone"</span>) <span class="k">or</span> {}) <span class="k">do</span> <span class="r">rug</span>.log(c.symbol) <span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.user.stats(idOrName)</code></div>
+<p>A user's totals: portfolio value, holdings, trades, volume.</p>
+<pre><code><span class="k">local</span> s = <span class="r">rug</span>.user.stats(<span class="s">"someone"</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.user.holding(idOrName, symbol)</code></div>
+<p>How much of a coin a user holds.</p>
+<pre><code><span class="k">local</span> q = <span class="r">rug</span>.user.holding(<span class="s">"someone"</span>, <span class="s">"ELON"</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.profile.get()</code></div>
+<p>Your own profile: name, username, and bio.</p>
+<pre><code><span class="k">local</span> p = <span class="r">rug</span>.profile.get()
+<span class="r">rug</span>.log(p.bio)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.profile.setBio(text)</code><span class="badge perm">needs social</span></div>
+<p>Set your About Me bio (up to 160 characters). Keeps your name and username.</p>
+<pre><code><span class="r">rug</span>.profile.setBio(<span class="s">"gm"</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.user.block(username)</code><span class="badge perm">needs social</span></div>
+<p>Block a user.</p>
+<pre><code><span class="r">rug</span>.user.block(<span class="s">"spammer"</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.user.unblock(username)</code><span class="badge perm">needs social</span></div>
+<p>Unblock a user.</p>
+<pre><code><span class="r">rug</span>.user.unblock(<span class="s">"spammer"</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.user.blocked()</code></div>
+<p>Your block list.</p>
+<pre><code><span class="k">for</span> _, u <span class="k">in</span> ipairs(<span class="r">rug</span>.user.blocked()) <span class="k">do</span> <span class="r">rug</span>.log(u) <span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.leaderboard(opts?)</code></div>
+<p>The leaderboard. opts can set { type, limit }.</p>
+<pre><code><span class="k">local</span> top = <span class="r">rug</span>.leaderboard({ limit = <span class="n">20</span> })</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.notifications.list()</code></div>
+<p>Your notifications.</p>
+<pre><code><span class="k">for</span> _, n <span class="k">in</span> ipairs(<span class="r">rug</span>.notifications.list()) <span class="k">do</span> <span class="r">rug</span>.log(n.title) <span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.notifications.unread()</code></div>
+<p>Your unread notifications.</p>
+<pre><code><span class="k">local</span> n = <span class="r">rug</span>.notifications.unread()
+<span class="r">rug</span>.log(#n, <span class="s">"unread"</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.notifications.markRead(id?)</code></div>
+<p>Mark everything as read, or one notification by id.</p>
+<pre><code><span class="r">rug</span>.notifications.markRead()</code></pre>
+</div>
+</section>
+<section id="create">
+<h2>Create, rewards, prestige, achievements</h2>
+<p class="blurb">Make coins, claim the daily reward, prestige, and achievements.</p>
+<div class="fn">
+<div class="sig"><code>rug.create.coin({ name, symbol })</code><span class="badge perm">needs create</span><span class="badge money">real money</span></div>
+<p>Create a new coin. Costs about $1,100.</p>
+<pre><code><span class="r">rug</span>.create.coin({ name = <span class="s">"My Coin"</span>, symbol = <span class="s">"MINE"</span> })</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.rewards.status()</code></div>
+<p>Your daily reward status.</p>
+<pre><code><span class="k">local</span> r = <span class="r">rug</span>.rewards.status()
+<span class="k">if</span> r.canClaim <span class="k">then</span> <span class="r">rug</span>.rewards.claim() <span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.rewards.claim()</code></div>
+<p>Claim the daily reward.</p>
+<pre><code><span class="r">rug</span>.rewards.claim()</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.prestige.status()</code></div>
+<p>Your prestige status.</p>
+<pre><code><span class="k">local</span> p = <span class="r">rug</span>.prestige.status()
+<span class="r">rug</span>.log(<span class="s">"level"</span>, p.level)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.prestige.reset()</code><span class="badge perm">needs prestige</span><span class="badge money">real money</span></div>
+<p>Prestige: sells everything and bumps your level.</p>
+<pre><code><span class="r">rug</span>.prestige.reset()</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.achievements.list()</code></div>
+<p>All achievements.</p>
+<pre><code><span class="k">for</span> _, a <span class="k">in</span> ipairs(<span class="r">rug</span>.achievements.list()) <span class="k">do</span> <span class="r">rug</span>.log(a.name) <span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.achievements.unclaimed()</code></div>
+<p>Achievements you can still claim.</p>
+<pre><code><span class="k">local</span> left = <span class="r">rug</span>.achievements.unclaimed()</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.achievements.claim(id?)</code></div>
+<p>Claim one achievement, or all unclaimed.</p>
+<pre><code><span class="r">rug</span>.achievements.claim()</code></pre>
+</div>
+</section>
+<section id="hopium">
+<h2>Hopium</h2>
+<p class="blurb">Prediction markets. Bets need the hopium permission. Honors dry run.</p>
+<div class="fn">
+<div class="sig"><code>rug.hopium.questions(opts?)</code></div>
+<p>Open questions (status, limit).</p>
+<pre><code><span class="k">local</span> qs = <span class="r">rug</span>.hopium.questions({ limit = <span class="n">10</span> })</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.hopium.question(id)</code></div>
+<p>One question in detail.</p>
+<pre><code><span class="k">local</span> q = <span class="r">rug</span>.hopium.question(id)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.hopium.bet(id, "yes"|"no", amount)</code><span class="badge perm">needs hopium</span><span class="badge money">real money</span></div>
+<p>Place a bet.</p>
+<pre><code><span class="r">rug</span>.hopium.bet(id, <span class="s">"yes"</span>, <span class="n">50</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.hopium.create(text)</code><span class="badge perm">needs hopium</span><span class="badge money">real money</span></div>
+<p>Create a question (needs a $100k balance).</p>
+<pre><code><span class="r">rug</span>.hopium.create(<span class="s">"Will ELON hit $1 today?"</span>)</code></pre>
+</div>
+</section>
+<section id="arcade">
+<h2>Arcade</h2>
+<p class="blurb">Gambling games. They need the gamble permission and honor dry run. Profit and loss is tracked.</p>
+<div class="fn">
+<div class="sig"><code>rug.arcade.coinflip(amount, "heads"|"tails")</code><span class="badge perm">needs gamble</span><span class="badge money">real money</span></div>
+<p>Flip a coin.</p>
+<pre><code><span class="k">local</span> r = <span class="r">rug</span>.arcade.coinflip(<span class="n">10</span>, <span class="s">"heads"</span>)
+<span class="r">rug</span>.log(r.won <span class="k">and</span> <span class="s">"won"</span> <span class="k">or</span> <span class="s">"lost"</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.arcade.dice(amount, number)</code><span class="badge perm">needs gamble</span><span class="badge money">real money</span></div>
+<p>Roll for a number 1 to 6.</p>
+<pre><code><span class="k">local</span> r = <span class="r">rug</span>.arcade.dice(<span class="n">10</span>, <span class="n">6</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.arcade.slots(amount)</code><span class="badge perm">needs gamble</span><span class="badge money">real money</span></div>
+<p>Spin the slots.</p>
+<pre><code><span class="k">local</span> r = <span class="r">rug</span>.arcade.slots(<span class="n">10</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.arcade.mines.start(bet, mineCount)</code><span class="badge perm">needs gamble</span><span class="badge money">real money</span></div>
+<p>Start a mines game (3 to 24 mines).</p>
+<pre><code><span class="k">local</span> g = <span class="r">rug</span>.arcade.mines.start(<span class="n">10</span>, <span class="n">3</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.arcade.mines.reveal(token, tile)</code><span class="badge perm">needs gamble</span><span class="badge money">real money</span></div>
+<p>Reveal a tile.</p>
+<pre><code><span class="r">rug</span>.arcade.mines.reveal(g.token, <span class="n">5</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.arcade.mines.cashout(token)</code><span class="badge perm">needs gamble</span><span class="badge money">real money</span></div>
+<p>Cash out a mines game.</p>
+<pre><code><span class="r">rug</span>.arcade.mines.cashout(g.token)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.arcade.tower.start(bet, difficulty)</code><span class="badge perm">needs gamble</span><span class="badge money">real money</span></div>
+<p>Start a tower game.</p>
+<pre><code><span class="k">local</span> g = <span class="r">rug</span>.arcade.tower.start(<span class="n">10</span>, <span class="s">"easy"</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.arcade.tower.step(token, tile)</code><span class="badge perm">needs gamble</span><span class="badge money">real money</span></div>
+<p>Take a step up the tower.</p>
+<pre><code><span class="r">rug</span>.arcade.tower.step(g.token, <span class="n">1</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.arcade.tower.cashout(token)</code><span class="badge perm">needs gamble</span><span class="badge money">real money</span></div>
+<p>Cash out a tower game.</p>
+<pre><code><span class="r">rug</span>.arcade.tower.cashout(g.token)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.arcade.stats()</code></div>
+<p>Your wins, losses, and total played.</p>
+<pre><code><span class="k">local</span> s = <span class="r">rug</span>.arcade.stats()
+<span class="r">rug</span>.log(<span class="s">"net"</span>, <span class="r">rug</span>.fmt.money(s.profit))</code></pre>
+</div>
+</section>
+<section id="state">
+<h2>Saved state</h2>
+<p class="blurb">A small key to value store that survives restarts.</p>
+<div class="fn">
+<div class="sig"><code>rug.state.get(key)</code></div>
+<p>Read a saved value, or nil.</p>
+<pre><code><span class="k">local</span> seen = <span class="r">rug</span>.state.get(<span class="s">"seen"</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.state.set(key, value)</code></div>
+<p>Save a value (stored as text).</p>
+<pre><code><span class="r">rug</span>.state.set(<span class="s">"seen"</span>, <span class="s">"1"</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.state.all()</code></div>
+<p>Every saved key and value.</p>
+<pre><code><span class="k">for</span> k, v <span class="k">in</span> pairs(<span class="r">rug</span>.state.all()) <span class="k">do</span> <span class="r">rug</span>.log(k, v) <span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.state.delete(key)</code></div>
+<p>Remove a saved value.</p>
+<pre><code><span class="r">rug</span>.state.delete(<span class="s">"seen"</span>)</code></pre>
+</div>
+</section>
+<section id="settings">
+<h2>Settings</h2>
+<p class="blurb">Expose options the user can change on the module's page.</p>
+<div class="fn">
+<div class="sig"><code>rug.permissions(...)</code></div>
+<p>Declare the permissions your module needs, like rug.permissions("trade", "social"), so the module page can show exactly what to allow. A call that needs an ungranted permission fails with a clear message.</p>
+<pre><code><span class="r">rug</span>.permissions(<span class="s">"trade"</span>, <span class="s">"social"</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.settings.define(fields)</code></div>
+<p>Define the settings form. Each field is { key, type (number, text, boolean, choice), label, default, help?, min?, max?, step?, options? }.</p>
+<pre><code><span class="r">rug</span>.settings.define({
+  { key = <span class="s">"spend"</span>, label = <span class="s">"Spend ($)"</span>, type = <span class="s">"number"</span>, default = <span class="n">5</span> },
+})</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.settings.get(key)</code></div>
+<p>Read a setting's current value.</p>
+<pre><code><span class="k">local</span> spend = <span class="r">rug</span>.settings.get(<span class="s">"spend"</span>)</code></pre>
+</div>
+</section>
+<section id="ui">
+<h2>Custom panels</h2>
+<p class="blurb">Show your own tables, stats, or text under the Modules dropdown.</p>
+<div class="fn">
+<div class="sig"><code>rug.ui.panel(def)</code></div>
+<p>Declare a panel at the top: { key, title, type (table, stats, text, buttons), columns?, empty?, buttons?, inputs?, width?, order?, section? }. Table columns are { key, label, format? } where format can be time or money. Inputs are { key, label, type (text, number, boolean, choice), default?, min?, max?, step?, options?, placeholder?, setting? }; their values arrive with every button press, and setting binds the field to one of the module's settings so edits apply live. width can be "half" to sit two panels side by side.</p>
+<pre><code><span class="r">rug</span>.ui.panel({ key = <span class="s">"buy"</span>, title = <span class="s">"Quick buy"</span>, type = <span class="s">"buttons"</span>,
+  inputs = {{ key = <span class="s">"amount"</span>, label = <span class="s">"Spend"</span>, type = <span class="s">"number"</span>, default = <span class="n">50</span> }},
+  buttons = {{ key = <span class="s">"go"</span>, label = <span class="s">"Buy"</span> }} })</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.ui.update(key, def)</code></div>
+<p>Replace a panel's structure at runtime (same def shape as rug.ui.panel). Declaring twice is still ignored; update is the explicit way to change columns, buttons, or inputs while running.</p>
+<pre><code><span class="r">rug</span>.ui.update(<span class="s">"buy"</span>, { title = <span class="s">"Quick buy (armed)"</span>, type = <span class="s">"buttons"</span>,
+  buttons = {{ key = <span class="s">"go"</span>, label = <span class="s">"Buy now"</span> }} })</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.ui.append(key, row, max?)</code></div>
+<p>Add a row to a table panel (default keeps 50, cap 500).</p>
+<pre><code><span class="r">rug</span>.ui.append(<span class="s">"snipes"</span>, { symbol = <span class="s">"ELON"</span> })</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.ui.set(key, value)</code></div>
+<p>Replace a panel's data (a map for stats, a string for text).</p>
+<pre><code><span class="r">rug</span>.ui.set(<span class="s">"stats"</span>, { bought = <span class="n">3</span>, spent = <span class="n">15</span> })</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.ui.clear(key)</code></div>
+<p>Empty a panel.</p>
+<pre><code><span class="r">rug</span>.ui.clear(<span class="s">"snipes"</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.ui.get(key)</code></div>
+<p>Read a panel's stored data back.</p>
+<pre><code><span class="k">local</span> rows = <span class="r">rug</span>.ui.get(<span class="s">"snipes"</span>)</code></pre>
+</div>
+</section>
+<section id="events">
+<h2>Events</h2>
+<p class="blurb">React to live activity in a continuous module. Register these at the top level.</p>
+<div class="fn">
+<div class="sig"><code>rug.on.trade(filter?, fn)</code></div>
+<p>A live trade. filter: { symbol, minValue, maxValue, type, trader, minAmount, maxAmount }. type is BUY or SELL, trader matches a username or id. The event carries coinSymbol, totalValue, amount, price, type, username, userId.</p>
+<pre><code><span class="r">rug</span>.on.trade({ trader = <span class="s">"whale_guy"</span>, type = <span class="s">"BUY"</span> }, <span class="k">function</span>(t)
+  <span class="r">rug</span>.log(t.username, <span class="s">"bought"</span>, t.coinSymbol)
+<span class="k">end</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.on.newCoin(filter?, fn)</code></div>
+<p>A brand new coin. filter: { symbol, creator }. creator matches a creator name or id.</p>
+<pre><code><span class="r">rug</span>.on.newCoin({ creator = <span class="s">"someone"</span> }, <span class="k">function</span>(c)
+  <span class="r">rug</span>.log(<span class="s">"new coin from them:"</span>, c.symbol)
+<span class="k">end</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.on.price(symbol|filter?, fn)</code></div>
+<p>Derived from trades. filter: { symbol, below, above } for limit-style triggers.</p>
+<pre><code><span class="r">rug</span>.on.price({ symbol = <span class="s">"ELON"</span>, below = <span class="n">0.001</span> }, <span class="k">function</span>(p)
+  <span class="r">rug</span>.log(<span class="s">"ELON dipped to"</span>, p.price)
+<span class="k">end</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.on.transfer(fn)</code></div>
+<p>An incoming transfer to you.</p>
+<pre><code><span class="r">rug</span>.on.transfer(<span class="k">function</span>(t)
+  <span class="r">rug</span>.log(<span class="s">"got"</span>, <span class="r">rug</span>.fmt.money(t.amount))
+<span class="k">end</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.on.comment(symbolOrFilter?, fn)</code></div>
+<p>A new comment on a coin you hold.</p>
+<pre><code><span class="r">rug</span>.on.comment(<span class="k">function</span>(c)
+  <span class="r">rug</span>.log(c.userUsername, <span class="s">"said"</span>, c.content)
+<span class="k">end</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.on.notification(filter?, fn)</code></div>
+<p>A new Rugplay notification, including rugpull alerts on coins you held. Filter by { type }.</p>
+<pre><code><span class="r">rug</span>.on.notification({ type = <span class="s">"RUGPULL"</span> }, <span class="k">function</span>(n)
+  <span class="r">rug</span>.log(<span class="s">"rugpull!"</span>, n.title)
+<span class="k">end</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.on.fill(filter?, fn)</code></div>
+<p>One of your own trades completed (symbol, side, amount).</p>
+<pre><code><span class="r">rug</span>.on.fill(<span class="k">function</span>(f)
+  <span class="r">rug</span>.log(<span class="s">"filled"</span>, f.side, f.symbol)
+<span class="k">end</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.on.tick(fn)</code></div>
+<p>Fires about every four seconds.</p>
+<pre><code><span class="r">rug</span>.on.tick(<span class="k">function</span>()
+  <span class="r">rug</span>.log(<span class="s">"tick"</span>)
+<span class="k">end</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.on.reward(fn)</code></div>
+<p>Fires after your daily reward is claimed. The event has amount, newBalance, streak.</p>
+<pre><code><span class="r">rug</span>.on.reward(<span class="k">function</span>(r)
+  <span class="r">rug</span>.log(<span class="s">"claimed"</span>, <span class="r">rug</span>.fmt.money(r.amount), <span class="s">"streak"</span>, r.streak)
+<span class="k">end</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.on.idle(fn)</code></div>
+<p>Fires when you go idle or come back. The event has an idle boolean.</p>
+<pre><code><span class="r">rug</span>.on.idle(<span class="k">function</span>(e)
+  <span class="r">rug</span>.log(e.idle <span class="k">and</span> <span class="s">"went idle"</span> <span class="k">or</span> <span class="s">"back"</span>)
+<span class="k">end</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.on.panelAction(fn)</code></div>
+<p>A panel button was pressed. The event has panel and button, the keys you set on rug.ui.panel, plus values with the panel's input fields at press time. Works on continuous and interval modules.</p>
+<pre><code><span class="r">rug</span>.on.panelAction(<span class="k">function</span>(a)
+  <span class="k">if</span> a.button == <span class="s">"go"</span> <span class="k">then</span> <span class="r">rug</span>.log(<span class="s">"buying"</span>, a.values.amount) <span class="k">end</span>
+<span class="k">end</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.await.trade / newCoin / price / transfer / notification / fill(opts?)</code></div>
+<p>Wait for one event inline. opts: timeout (seconds, max 40) plus the same filters. Returns the event or nil.</p>
+<pre><code><span class="k">local</span> t = <span class="r">rug</span>.await.trade({ minValue = <span class="n">1000</span>, timeout = <span class="n">30</span> })
+<span class="k">if</span> t <span class="k">then</span> <span class="r">rug</span>.log(<span class="s">"saw"</span>, t.coinSymbol) <span class="k">end</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.await.comment(symbol, timeout?)</code></div>
+<p>Wait for the next comment on a specific coin.</p>
+<pre><code><span class="k">local</span> c = <span class="r">rug</span>.await.comment(<span class="s">"ELON"</span>, <span class="n">30</span>)</code></pre>
+</div>
+</section>
+<section id="timers">
+<h2>Timers</h2>
+<p class="blurb">Schedule work without blocking. Use these instead of sleeping in a handler.</p>
+<div class="fn">
+<div class="sig"><code>rug.every(seconds, fn)</code></div>
+<p>Run fn on a repeating interval (minimum 1 second).</p>
+<pre><code><span class="r">rug</span>.every(<span class="n">30</span>, <span class="k">function</span>()
+  <span class="r">rug</span>.log(<span class="s">"still here"</span>)
+<span class="k">end</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.after(seconds, fn)</code></div>
+<p>Run fn once after a delay.</p>
+<pre><code><span class="r">rug</span>.after(<span class="n">10</span>, <span class="k">function</span>()
+  <span class="r">rug</span>.log(<span class="s">"ten seconds later"</span>)
+<span class="k">end</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>rug.stop()</code></div>
+<p>Turn the module off from inside itself.</p>
+<pre><code><span class="r">rug</span>.stop()</code></pre>
+</div>
+</section>
+<section id="blueprints">
+<h2>Blueprint blocks</h2>
+<p class="blurb">The visual blocks you wire together to build a module without writing Lua. See the Building with blueprints guide for how they fit together.</p>
+<div class="fn">
+<div class="sig"><code>Opening: When Run is pressed / Active between</code></div>
+<p>The opening block for a One time blueprint (runs once on Run) or a Period blueprint (runs on a timer inside a from-to window, given as a daily time or a date).</p>
+<pre><code>Active between <span class="n">09</span>:<span class="n">00</span> <span class="k">and</span> <span class="n">17</span>:<span class="n">00</span> -&gt; For each holding -&gt; ...</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Producer: Get coin info</code></div>
+<p>Fetches a coin and breaks out every field as its own chip: coin, price, mkt cap, 24h %, 24h vol, liquidity, supply, locked? (maroon bool), unlock in seconds, creator, created at. Drag any onto a matching dot.</p>
+<pre><code>Get coin info (BTC) <span class="c">--locked?--&gt; Branch (skip the buy while it is still locked)</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Producer: Find a user</code></div>
+<p>Looks a user up and gives the user (purple) plus net worth, cash, and holdings value (orange). Drag the user chip onto a To user dot, or a number chip onto an amount.</p>
+<pre><code>Find a user (whale) <span class="c">--user--&gt; Send cash (To user dot)</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Wiring values</code></div>
+<p>Triggers and loops also list output chips at the bottom (coin, trader, $ value, P/L %, etc.). Drag a chip onto a same-color input dot. Coin is teal, user purple, value orange. A blank coin field uses the coin in scope.</p>
+<pre><code>For each holding <span class="c">--coin--&gt; Sell all (coin dot)</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Trigger: When a trade happens</code></div>
+<p>Fires on live trades. Filter by coin, value range, side (buy/sell), and trader. The coin and trader filters each take a single name, a comma list (a whitelist or blacklist), or a wired coin, user, list, or text setting. Output chips: coin, trader, $ value, price, amount, side.</p>
+<pre><code>When a trade happens (trader is alice,bob)
+  -&gt; Buy / Log / Notify ...</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Trigger: When a new coin appears</code></div>
+<p>Fires on a new coin. Filter by creator, typed or wired from a user or setting.</p>
+<pre><code>When a new coin appears -&gt; Buy (the coin <span class="k">in</span> scope)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Trigger: When a price moves</code></div>
+<p>Fires when a coin hits a price at or below / above your target. The coin box takes a symbol, a comma list, or a wired coin or text setting, and the thresholds take a wired number or setting. Leave the coin blank to watch every coin.</p>
+<pre><code>When a price moves (ELON at <span class="k">or</span> below <span class="n">0.001</span>) -&gt; Buy</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Trigger: On a timer / Every few seconds</code></div>
+<p>Runs on an interval or about every four seconds. Good for sweeps.</p>
+<pre><code>On a timer (<span class="n">60</span>s) -&gt; For each of my holdings -&gt; ...</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Trigger: When my trade fills</code></div>
+<p>Fires when your own buy or sell completes. Filter to buys only, sells only, or both, and read the side, amount, and coin from its output chips.</p>
+<pre><code>When my trade fills (sells only) -&gt; Post a comment <span class="s">"sold {coin}"</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Trigger: When I receive money</code></div>
+<p>Fires when someone sends you cash or coins. Filter by kind (cash, coins, or both) and a minimum amount. Output chips: amount, sender, coin, and kind. Wire the sender into Send cash to thank them back.</p>
+<pre><code>When I receive money (cash only, at least $<span class="n">50</span>)
+  -&gt; Send cash (to sender, $<span class="n">5</span>) -&gt; Notify</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Trigger: reward / idle / comment / notification</code></div>
+<p>React to the daily reward (amount, streak), going idle or active (gives a yes/no idle chip you wire into a Branch), a comment (gives the comment text), or a Rugplay notification (gives the title, filter by type).</p>
+<pre><code>When I go idle <span class="k">or</span> active <span class="c">--idle--&gt; Branch</span>
+  True  -&gt; Notify <span class="s">"away"</span>
+  False -&gt; (back)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Branch (True / False)</code></div>
+<p>The main conditional. Wire a yes/no condition into it: blocks on the green True port run when it holds, blocks on the red False port run when it does not. Build the condition with a compare block. The True/False blocks act on the coin in scope, so a Sell all under True needs no coin wired.</p>
+<pre><code>Coin value (liquid) is less than <span class="n">1</span> <span class="c">--yes/no--&gt; Branch</span>
+  True  -&gt; Log -&gt; Sell all
+  False -&gt; (nothing)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Compare: Less than / At most / Greater than / At least / Equals / Not equal</code></div>
+<p>Pure yes/no blocks. Wire a value into each side (or type a number), and the result is a yes/no you wire into a Branch or an And/Or. This is how you turn numbers into a decision.</p>
+<pre><code>Coin value (price) <span class="c">--value--&gt; Greater than (2) --yes/no--&gt; Branch</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Logic: And / Or / Not</code></div>
+<p>Combine yes/no conditions. And is yes only when both are; Or when either is; Not flips one. Wire compare blocks into them, then the result into a Branch.</p>
+<pre><code>(price &gt; <span class="n">2</span>) <span class="c">--&gt; And &lt;-- (liquid &gt; 100)  --yes/no--&gt; Branch</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Coin value (getter)</code></div>
+<p>Reads one number from a coin: liquid value, value, price, market cap, 24h change, 24h volume, amount, or P/L %. Wire a coin in (like the coin from For each of my holdings), pick the field, and wire the number into a compare block.</p>
+<pre><code>For each holding <span class="c">--coin--&gt; Coin value (liquid) --value--&gt; Less than (1)</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Condition: Quick filter (legacy)</code></div>
+<p>The older all-in-one condition with a rows grid. Still works, but prefer Branch with compare blocks. Runs its then/else blocks when the rows match or not.</p>
+<pre><code>Quick filter  P/L %  is less than  -<span class="n">20</span>  <span class="k">then</span> -&gt; Sell all</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Math &amp; values: Add / Subtract / Multiply / Divide / Percent of / Smaller of / Larger of / Round / Random number / Absolute value / Negative / Power / Remainder</code></div>
+<p>Pure value blocks. Each takes numbers (wired, typed, or both) and gives a result chip you wire onward. No order wires, only value ports. Build any number, like 10% of cash or price times 2.</p>
+<pre><code>Get coin info <span class="c">--price--&gt; Multiply (x2) --result--&gt; Buy $</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Producer: Count my holdings</code></div>
+<p>Adds up your holdings into one number: how many, total $ value, or total liquid $, optionally only the winning, losing, or dust ones. Wire the result out.</p>
+<pre><code>Count my holdings (dust, total liquid $) <span class="c">--result--&gt; Notify</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Producer: Wait for a trade / Wait for my trade to fill</code></div>
+<p>Pause the flow until the next matching trade (filter by coin and minimum value) or one of your own fills, up to a timeout, then offer the details. Best in one-time or timer flows.</p>
+<pre><code>Buy $<span class="n">5</span> -&gt; Wait <span class="k">for</span> my trade to fill -&gt; Log <span class="s">"filled"</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Math &amp; values: Join text</code></div>
+<p>Glues pieces into one string. Wire numbers, coins, or text into its slots, then wire the text result into a log, notify, comment, or saved value.</p>
+<pre><code>Join text (<span class="s">"sold "</span> + amount + <span class="s">" coins"</span>) <span class="c">--text--&gt; Write to the log</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Producer: My portfolio / My holding of a coin</code></div>
+<p>Read your balances (cash, total, coin value, # holdings) or one position (amount, value, price, P/L %) as value chips to wire in.</p>
+<pre><code>My portfolio <span class="c">--cash--&gt; Percent of (10) --&gt; Buy $</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Remember / Recall a value (persistent, per coin)</code></div>
+<p>Remember saves a value to disk so it survives restarts; Recall reads it back. Build the key from parts (text plus a wired coin) to keep one slot per coin, like a peak price per coin. This is how you do trailing stops and dedup. Different from Set a variable, which is forgotten on restart.</p>
+<pre><code>Recall (peak: + coin) <span class="c">--&gt; Larger of &lt;- coin price --&gt; Remember (peak: + coin)</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Loop: For each of my holdings</code></div>
+<p>Runs the blocks under it once per coin you hold. The holding becomes the coin in scope, with its quantity, value, and cost basis.</p>
+<pre><code>For each of my holdings -&gt; Only <span class="k">if</span> P&amp;L % &lt; -<span class="n">20</span> -&gt; Sell all</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Loop: For each coin from the market</code></div>
+<p>Runs the blocks under it once per coin from the top, newest, gainers, losers, or most active list.</p>
+<pre><code>For each coin from newest (<span class="n">10</span>) -&gt; Only <span class="k">if</span> market cap &lt; <span class="n">5000</span> -&gt; Buy $<span class="n">5</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Loop: For each holder of a coin</code></div>
+<p>Runs the blocks under it once per holder of a coin, biggest first. Wire a coin in or leave blank for the coin in scope. Gives the holder, coins held, % of supply, and $ value. Good for spotting whales and concentration.</p>
+<pre><code>For each holder of PEPE -&gt; Only <span class="k">if</span> % of supply &gt; <span class="n">20</span> -&gt; Log a whale</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Guard: Not too often / At most N times</code></div>
+<p>Gate the blocks under them. Not too often keeps a cooldown (overall or per coin); At most N times caps the count (ever or per day). They remember across restarts via state.</p>
+<pre><code>When a trade happens -&gt; Not too often (<span class="n">5</span> min per coin) -&gt; Buy</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Action: Stop the loop</code></div>
+<p>Ends the enclosing loop early. Handy after you act on the first match.</p>
+<pre><code>For each coin from gainers -&gt; Buy -&gt; Stop the loop</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Set a variable / Use a variable</code></div>
+<p>A scratch number for one run only, forgotten on restart. The blueprint's own internal value, not a user setting. For something that must survive a restart use Remember a value; for something the user controls use a User setting. Good for counters within one pass.</p>
+<pre><code>Set a variable (spent = spent + cost)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Action: Buy / Sell / Sell percent / Sell all / Buy by coin count</code></div>
+<p>Trade the coin in scope or a pinned coin. Amounts can be bound to a user setting. Every live buy, sell, and transfer keeps a locked 7-second gap from the one before it, even from raw Lua, so a fast loop cannot abuse the Rugplay API. If you wait 7s or more yourself, the gap adds nothing.</p>
+<pre><code>Sell a percent (<span class="n">50</span>) of the coin <span class="k">in</span> scope</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Action: Send cash / Send coins / Post comment / Block a user</code></div>
+<p>Move funds or interact socially. Build comment text from parts (type text or wire a coin/number/value in). Transfers also keep the locked 7-second gap.</p>
+<pre><code>Post comment: [text] watching  [wire coin]  [text] at  [wire price]</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Action: Log / Notify (message parts)</code></div>
+<p>Write to the output or add a notice. Build the message from a list of parts: + text to type a piece, + value to drop a wire-in dot you drag a coin, number, or value onto. The {coin} style tokens still work inside a text part for the coin in scope.</p>
+<pre><code>Log: [text] Cleaning dust:  [wire coin]  [text]  (liquid $  [wire $ value]  [text] )</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Action: Wait</code></div>
+<p>Pauses before the next block. Drop it inside a loop so actions run one at a time with a cooldown instead of all at once. Set the optional upper bound to wait a random time in the range. The output so far shows before each wait.</p>
+<pre><code>For each holding -&gt; Sell all -&gt; Wait (<span class="n">10</span> up to <span class="n">20</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Action: Remember / Forget a value, Claim reward, Create coin, Turn off</code></div>
+<p>Save and clear state, claim the daily reward, launch a coin, or stop the module.</p>
+<pre><code>Remember a value (key seen, value <span class="n">1</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Setting: User setting</code></div>
+<p>Adds a number, text, on/off, or pick-from-a-list field to the module's page so the user can tune it. Drag the block's value output straight into an amount, a compare, a Branch, or a message. A number gives a value, on/off gives a yes/no, text or a list gives text.</p>
+<pre><code>User setting (threshold, number, default <span class="n">1</span>) <span class="c">--value--&gt; Less than  b</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Compare text: Text is / is not / contains / is one of</code></div>
+<p>Yes/no blocks for words, not numbers. Wire a side, coin symbol, kind, name, or comment in and compare it. Is one of is your blacklist or whitelist: check a value against a comma list you type or wire from a text setting the user edits.</p>
+<pre><code>When a trade happens <span class="c">--trader--&gt; Is one of (alice, bob) --yes/no--&gt; Branch</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Lists, wireable numbers, and result chips</code></div>
+<p>When a trade happens takes a comma list of coins or traders, not just one. Almost every number field accepts a wired value, so a User setting or variable can drive it: a price target, a timeout, a threshold, a timer interval (Every N seconds), a cooldown length, an At most N cap, and a loop's How many. Buy, Sell, Sell all, Claim reward, and Create coin give result chips (coins bought, $ received, amount, the new coin) to wire into a log or a next step.</p>
+<pre><code>On a timer (Every &lt;- a setting) -&gt; Buy $<span class="n">5</span> <span class="c">--coins bought--&gt; Write to the log</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Text and Me</code></div>
+<p>Text is a piece of text you type or wire onward. Me is your own account, to wire into Send cash or to compare a name against yours.</p>
+<pre><code>When a trade happens <span class="c">--trader--&gt; Text is &lt;- Me   (did I make this trade?)</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Time is between</code></div>
+<p>Yes when the clock is inside a window (a daily time like 09:00, overnight aware, or a date). Wire it into a Branch to only act during certain hours.</p>
+<pre><code>When a trade happens -&gt; Branch (Time is between <span class="n">09</span>:<span class="n">00</span> <span class="n">17</span>:<span class="n">00</span>) -&gt; Buy</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Guard: Do once</code></div>
+<p>Runs the blocks under it a single time, then never again. Reset it each day, and track it per coin, so you only act on each coin once a day.</p>
+<pre><code>When a new coin appears -&gt; Do once (per coin) -&gt; Buy</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Wait for a price / new coin / money in / notification / comment</code></div>
+<p>Pause the flow until that thing happens or a timeout, then read its details. Best in one-time or timer flows. Pair Wait for a price after a buy to wait for your sell target.</p>
+<pre><code>Buy $<span class="n">5</span> -&gt; Wait <span class="k">for</span> a price (above <span class="n">0.01</span>) -&gt; Sell all</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Bet on a question (Hopium)</code></div>
+<p>Places a yes or no bet on a Hopium prediction question by its id. Needs the hopium permission.</p>
+<pre><code>On a timer -&gt; Bet on a question (id <span class="n">42</span>, yes, $<span class="n">10</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Arcade: Coin flip / Dice / Slots</code></div>
+<p>Plays an arcade game for a bet. Gives a won (yes/no) and a payout you can wire onward, so you can build martingale-style flows. Needs the gamble permission.</p>
+<pre><code>Coin flip ($<span class="n">10</span> heads) <span class="c">--won?--&gt; Branch</span>
+  False -&gt; Set a variable (bet = bet * <span class="n">2</span>)</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Loop: For each recent trade</code></div>
+<p>Runs the blocks under it once per recent live trade, newest first, with a minimum value filter. A one-shot scan, good on a timer. Gives coin, trader, $ value, side.</p>
+<pre><code>On a timer -&gt; For each recent trade (at least $<span class="n">5000</span>) -&gt; Log {coin}</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Claim achievements / Prestige</code></div>
+<p>Claim achievements claims any you have earned. Prestige sells everything and bumps your level (big and irreversible, needs the prestige permission).</p>
+<pre><code>On a timer (daily) -&gt; Claim achievements</code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Like a comment</code></div>
+<p>Likes a comment on a coin by its id. Wire the comment id from the When someone comments trigger.</p>
+<pre><code>When someone comments <span class="c">--comment id--&gt; Like a comment</span></code></pre>
+</div>
+<div class="fn">
+<div class="sig"><code>Message formatting</code></div>
+<p>When you wire a value into a Log, Notify, or Comment part, a small dropdown picks how to show it: plain, $ money, percent, or compact (1.2K). So a wired price can read $0.0000237 instead of a raw number.</p>
+<pre><code>Log: [text] sold at  [wire price shown as $ money]</code></pre>
+</div>
+</section>
+      <p class="lede" style="margin-top:28px">Generated from the same catalog the app ships, so this always matches the version you are running.</p>
+      </div>
+    </main>
+  </div>
+  <div class="status">Rug Engine 2026 · unofficial client, not affiliated with Rugplay</div>
+</div>
+<script>
+const q = document.getElementById("search");
+const links = [...document.querySelectorAll("nav a")];
+q.addEventListener("input", () => {
+  const v = q.value.trim().toLowerCase();
+  for (const a of links) {
+    a.style.display = !v || a.textContent.toLowerCase().includes(v) ? "" : "none";
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Module documentation
+    url: https://hoodclassic3000.github.io/RugEngine-GH/
+    about: The full rug API, the blueprint node reference, and the module guides.
+  - name: Download the latest release
+    url: https://github.com/HoodClassic3000/RugEngine-GH/releases/latest
+    about: Installers for Windows, Debian, any Linux, and Arch.
+  - name: Blank window on Linux
+    url: https://github.com/HoodClassic3000/RugEngine-GH#download
+    about: WebKitGTK issue on some drivers. Try LIBGL_ALWAYS_SOFTWARE=1 before opening an issue.

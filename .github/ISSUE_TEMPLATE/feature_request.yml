@@ -1,0 +1,62 @@
+name: Feature request
+description: Suggest something for Rug Engine or the module engine
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome. Things that would help people misuse Rugplay are not, and will be closed.
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you want
+      description: Describe the feature as you would explain it to someone using the app.
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve
+      description: What are you doing today instead, and why is that annoying?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the app
+      options:
+        - Trading or coin pages
+        - Portfolio
+        - Market
+        - Modules (LuaU API)
+        - Modules (blueprint editor)
+        - Module panels
+        - Arcade
+        - Hopium
+        - Remote host / mobile
+        - Themes or appearance
+        - Alerts
+        - Something new entirely
+    validations:
+      required: true
+
+  - type: textarea
+    id: api
+    attributes:
+      label: Suggested rug API
+      description: If this is a module engine request, sketch what the Lua would look like.
+      render: lua
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I checked the existing issues and the module docs first
+          required: true
+        - label: This is not a request to help break Rugplay's rules
+          required: true

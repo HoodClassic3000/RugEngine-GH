@@ -1,0 +1,63 @@
+name: Security audit or scan
+description: Publish an audit, a scan result, or a security finding
+title: "[Security] "
+labels: ["security"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Rug Engine ships as an unsigned binary, so scanning it yourself is fair and encouraged. Publish whatever you find here, good or bad.
+
+        If you believe you have found something that lets a module escape its sandbox, steal a token, or move someone's money without permission, **do not post the details here.** Open a blank issue saying only that you have something, and I will give you somewhere private to send it.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this
+      options:
+        - Antivirus or SmartScreen detection (likely a false positive)
+        - Static analysis or binary scan result
+        - Network traffic analysis
+        - Sandbox or permission finding
+        - Token or credential handling finding
+        - A full audit writeup
+        - Something else
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version and file scanned
+      placeholder: "2.0.1, Rug-Engine-2.0.1-WIN-x64-setup.exe"
+    validations:
+      required: true
+
+  - type: input
+    id: checksum
+    attributes:
+      label: SHA256 of the file you scanned
+      description: From SHA256SUMS, or your own. This confirms you tested a real release build.
+      placeholder: "64822a888cb2ba98..."
+
+  - type: textarea
+    id: findings
+    attributes:
+      label: Findings
+      description: What you ran, what it reported, and your reading of it. Links to public scan results are welcome.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The exact tool, version, and flags, so anyone else can run the same check.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: This does not describe a working exploit against a live user
+          required: true
